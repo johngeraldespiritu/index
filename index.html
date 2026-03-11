@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Luck My Love</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: linear-gradient(135deg,#ff9a9e,#fecfef,#fad0c4);
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+}
+
+/* romantic card */
+.container{
+background:rgba(255,255,255,0.95);
+padding:45px;
+max-width:650px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.25);
+text-align:center;
+position:relative;
+z-index:2;
+}
+
+/* title */
+h1{
+font-family:'Dancing Script',cursive;
+font-size:42px;
+color:#ff3d6e;
+margin-bottom:10px;
+}
+
+/* beating heart */
+.bigheart{
+font-size:45px;
+animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+0%{transform:scale(1)}
+50%{transform:scale(1.25)}
+100%{transform:scale(1)}
+}
+
+/* love letter text */
+.letter{
+font-size:18px;
+line-height:1.8;
+color:#444;
+margin-top:20px;
+}
+
+/* floating hearts */
+.heart{
+position:absolute;
+bottom:-20px;
+color:#ff4d6d;
+animation:float 6s linear forwards;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) scale(1.5);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="bigheart">❤️</div>
+
+<h1>Good Luck Tomorrow</h1>
+
+<div class="letter">
+Hiiii,<br><br>
+
+I just wanted to write this little letter before your quiz tomorrow. 
+I know you might be feeling a bit nervous, but I want you to remember how amazing and smart you are. 
+I've seen how hard you've been studying, and honestly, I'm really proud of you. <br><br>
+
+No matter what happens tomorrow, just know that I believe in you so much. 
+All you have to do is try your best. Take a deep breath, stay calm, and trust yourself. 
+You’re stronger and more capable than you think.<br><br>
+
+Good luck tomorrow, my love.  
+You’ve got this. I believe in you always. 
+</div>
+
+</div>
+
+<script>
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*30+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,250);
+
+</script>
+
+</body>
+</html>
